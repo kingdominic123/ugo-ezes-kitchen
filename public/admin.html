@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin | Ugo-Eze's Kitchen</title><link rel="icon" href="favicon.ico">
+<style>body{font:16px system-ui;margin:0;background:#F5F0E6;color:#2A211B}header{background:#2B1B12;color:#F5F0E6;padding:14px}main{max-width:820px;margin:auto;padding:16px}button,input,select,textarea{font:inherit;padding:8px;margin:3px}button{background:#C69A3B;border:0;border-radius:3px;cursor:pointer}form{background:#FFFCF5;padding:14px;margin:12px 0;border:1px solid #d9d0c0}label{display:block}label input:not([type=checkbox]),textarea,select{width:95%}img{max-height:110px;display:block}</style>
+<header>Ugo-Eze's Kitchen admin · <a href="/" style="color:#D8B45F">View website</a></header><main><p id="msg" role="status"></p><div id="app"></div></main>
+<script>
+const app=document.getElementById('app'),say=t=>document.getElementById('msg').textContent=t;
+const F={products:{name:'Name',description:'Description',category_id:'Category',internal_price:'Internal price (never public)',is_available:'Available',is_featured:'Featured',sort_order:'Order'},categories:{name:'Name',sort_order:'Order',is_active:'Visible'},services:{name:'Name',description:'Description',sort_order:'Order',is_active:'Visible'},gallery_images:{alt_text:'Photo description',caption:'Caption',sort_order:'Order',is_visible:'Visible'}};
+let tab='products',cats=[];
+async function api(path,method='GET',body){const file=body instanceof Blob;const r=await fetch('/api/'+path,{method,headers:{'x-csrf':'1',...(body&&{'content-type':file?body.type:'application/json'})},body:file?body:body&&JSON.stringify(body)});const d=await r.json().catch(()=>({}));
+if(!r.ok){if(r.status===401&&path!=='login')login();if(d.error==='change-password')password();say(d.error||'Request failed');throw d}return d}
+const el=(h)=>{const f=document.createElement('form');f.innerHTML=h;app.append(f);return f};
+function login(){app.innerHTML='';el('<h2>Sign in</h2><label>Username<input name="username" required></label><label>Password<input name="password" type="password" required></label><button>Sign in</button>').onsubmit=async e=>{e.preventDefault();const d=await api('login','POST',Object.fromEntries(new FormData(e.target)));say('');d.mustChange?password():load()}}
+function password(){app.innerHTML='';el('<h2>Set a new password</h2><label>Current<input name="current" type="password" required></label><label>New (10+ characters)<input name="password" type="password" minlength="10" required></label><button>Save password</button>').onsubmit=async e=>{e.preventDefault();await api('password','POST',Object.fromEntries(new FormData(e.target)));say('Password changed.');load()}}
+async function load(){const all={};for(const t in F)all[t]=await api('admin/'+t);cats=all.categories;
+app.innerHTML=Object.keys(F).map(t=>`<button data-t="${t}">${t.replace('_images','')} (${all[t].length})</button>`).join('')+'<button id="pw">Password</button><button id="out">Log out</button><label>Search<input id="find"></label>';
+app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;load()});
+document.getElementById('out').onclick=async()=>{await api('logout','POST');login()};document.getElementById('pw').onclick=password;
+card({is_available:true,is_active:true,is_visible:true,sort_order:all[tab].length+1});all[tab].forEach(card);
+document.getElementById('find').oninput=e=>app.querySelectorAll('form[data-n]').forEach(f=>f.hidden=!f.dataset.n.includes(e.target.value.toLowerCase()))}
+function card(x){const f=el(`<strong>${x.id?'':'Add new'}</strong>`+Object.entries(F[tab]).map(([k,l])=>`<label>${l} ${k.startsWith('is_')?`<input type="checkbox" name="${k}" ${x[k]?'checked':''}>`:k==='category_id'?`<select name="${k}">${cats.map(c=>`<option value="${c.id}" ${c.id===x[k]?'selected':''}>${c.name}</option>`).join('')}</select>`:k==='description'?`<textarea name="${k}">${x[k]||''}</textarea>`:`<input name="${k}" value="${x[k]??''}" ${/sort|price/.test(k)?'type="number" step="any"':''} ${/name|alt/.test(k)?'required':''}>`}</label>`).join('')+(tab==='categories'?'':`<img alt="Preview" ${x.image_url?`src="${x.image_url}"`:'hidden'}><label>Photo (JPG, PNG, WebP, max 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp"></label>`)+`<button>Save</button>${x.id?'<button type="button" class="del">Delete</button><button type="reset">Cancel</button>':''}${x.image_path?'<button type="button" class="rm">Remove photo</button>':''}`);
+if(x.id)f.dataset.n=(x.name||x.alt_text||'').toLowerCase();
+const file=f.querySelector('[type=file]'),img=f.querySelector('img');if(file)file.onchange=()=>{img.src=URL.createObjectURL(file.files[0]);img.hidden=false};
+f.onsubmit=async e=>{e.preventDefault();const b={};for(const k in F[tab]){const i=f.elements[k];b[k]=i.type==='checkbox'?i.checked:i.value}
+say('Saving…');const s=await api('admin/'+tab+(x.id?'/'+x.id:''),x.id?'PATCH':'POST',b);
+if(file?.files[0]){say('Uploading photo…');await api(`admin/${tab}/${s.id}/image`,'PUT',file.files[0]).catch(async d=>{await load();say('Details saved, but the photo failed: '+(d.error||''));throw d})}await load();say('Saved.')};
+f.querySelector('.del')?.addEventListener('click',async()=>{if(confirm('Delete this item permanently?')){await api(`admin/${tab}/${x.id}`,'DELETE');await load();say('Deleted.')}});
+f.querySelector('.rm')?.addEventListener('click',async()=>{if(confirm('Remove this photo?')){await api(`admin/${tab}/${x.id}/image`,'DELETE');await load();say('Photo removed.')}})}
+load();
+</script>

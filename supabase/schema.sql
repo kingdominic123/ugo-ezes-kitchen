@@ -1,0 +1,13 @@
+create table admin_users(id uuid primary key default gen_random_uuid(),username text unique not null,password_hash text not null,must_change_password boolean not null default true,session_version int not null default 0,active boolean not null default true,last_login_at timestamptz,created_at timestamptz default now(),updated_at timestamptz default now());
+create table categories(id uuid primary key default gen_random_uuid(),name text unique not null check(name<>''),slug text unique not null default gen_random_uuid()::text,sort_order int not null default 0,is_active boolean not null default true,created_at timestamptz default now(),updated_at timestamptz default now());
+create table products(id uuid primary key default gen_random_uuid(),name text unique not null check(name<>''),slug text unique not null default gen_random_uuid()::text,description text default '',category_id uuid not null references categories,image_path text,internal_price numeric check(internal_price>=0),is_available boolean not null default true,is_featured boolean not null default false,sort_order int not null default 0,created_at timestamptz default now(),updated_at timestamptz default now());
+create table services(id uuid primary key default gen_random_uuid(),name text unique not null check(name<>''),description text default '',image_path text,is_active boolean not null default true,sort_order int not null default 0,created_at timestamptz default now(),updated_at timestamptz default now());
+create table gallery_images(id uuid primary key default gen_random_uuid(),image_path text,alt_text text not null check(alt_text<>''),caption text default '',is_visible boolean not null default true,sort_order int not null default 0,created_at timestamptz default now());
+create table site_settings(key text primary key,value jsonb not null);
+create index on products(category_id,sort_order);
+create function touch() returns trigger language plpgsql as $$begin new.updated_at=now();return new;end$$;
+do $$declare t text;begin
+foreach t in array array['admin_users','categories','products','services','gallery_images','site_settings'] loop execute format('alter table %I enable row level security',t);end loop;
+foreach t in array array['admin_users','categories','products','services'] loop execute format('create trigger touch before update on %I for each row execute function touch()',t);end loop;end$$;
+-- RLS with no policies: browsers can't read or write tables. Only the server (service role) can.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('ugo-kitchen-assets','ugo-kitchen-assets',true,5242880,array['image/jpeg','image/png','image/webp']);
