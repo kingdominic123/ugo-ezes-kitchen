@@ -3,7 +3,7 @@
 <header>Ugo-Eze's Kitchen admin · <a href="/" style="color:#D8B45F">View website</a></header><main><p id="msg" role="status"></p><div id="app"></div></main>
 <script>
 const app=document.getElementById('app'),say=t=>document.getElementById('msg').textContent=t;
-const F={products:{name:'Name',description:'Description',category_id:'Category',internal_price:'Internal price (never public)',is_available:'Available',is_featured:'Featured',sort_order:'Order'},categories:{name:'Name',sort_order:'Order',is_active:'Visible'},services:{name:'Name',description:'Description',sort_order:'Order',is_active:'Visible'},gallery_images:{alt_text:'Photo description',caption:'Caption',sort_order:'Order',is_visible:'Visible'}};
+const F={products:{name:'Name',description:'Description',category_id:'Category',internal_price:'Price in ₦ (shown to customers)',is_available:'Available',is_featured:'Featured',sort_order:'Order'},categories:{name:'Name',sort_order:'Order',is_active:'Visible'},services:{name:'Name',description:'Description',sort_order:'Order',is_active:'Visible'},gallery_images:{alt_text:'Photo description',caption:'Caption',sort_order:'Order',is_visible:'Visible'}};
 let tab='products',cats=[];
 async function api(path,method='GET',body){const file=body instanceof Blob;const r=await fetch('/api/'+path,{method,headers:{'x-csrf':'1',...(body&&{'content-type':file?body.type:'application/json'})},body:file?body:body&&JSON.stringify(body)});const d=await r.json().catch(()=>({}));
 if(!r.ok){if(r.status===401&&path!=='login')login();if(d.error==='change-password')password();say(d.error||'Request failed');throw d}return d}

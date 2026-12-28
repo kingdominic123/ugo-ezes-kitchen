@@ -36,10 +36,9 @@ insert into products(name,description,category_id,sort_order) select 'Fried Turk
 insert into products(name,description,category_id,sort_order) select 'Fried Fish','',id,5 from categories where name='Proteins' on conflict do nothing;
 insert into products(name,description,category_id,sort_order) select 'Fried Beef','',id,6 from categories where name='Proteins' on conflict do nothing;
 insert into products(name,description,category_id,sort_order) select 'Peppered Snails','',id,7 from categories where name='Proteins' on conflict do nothing;
-insert into services(name,sort_order) values('Private Chef Bookings',1) on conflict do nothing;
 insert into services(name,sort_order) values('Hospitality Services',2) on conflict do nothing;
 insert into services(name,sort_order) values('Private Chef Services',3) on conflict do nothing;
-insert into services(name,sort_order) values('Quick-Service Restaurant Services',4) on conflict do nothing;
+insert into services(name,sort_order) values('Quick-Service Restaurant',4) on conflict do nothing;
 insert into services(name,sort_order) values('À la Carte Dining',5) on conflict do nothing;
 insert into services(name,sort_order) values('Bulk Catering Services',6) on conflict do nothing;
 insert into services(name,sort_order) values('Buffet Services',7) on conflict do nothing;

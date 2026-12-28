@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ugo-Eze's Kitchen | Eat like Royalty</title>
 <meta name="claude:search" content="Restaurant website for Ugo-Eze's Kitchen with its menu, photos, services and contacts. Visitors build a list of dishes and send an enquiry on WhatsApp.">
-<meta name="description" content="Nigerian soups, pepper soups, rice meals, catering and private chef bookings in Awoyaya, Ibeju-Lekki, Lagos.">
+<meta name="description" content="Nigerian soups, pepper soups, rice meals, and catering in Awoyaya, Ibeju-Lekki, Lagos.">
 <meta property="og:title" content="Ugo-Eze's Kitchen | Eat like Royalty"><meta property="og:image" content="img/0130.jpg">
 <link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="img/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@ button,.btn{font:600 .95rem Figtree,system-ui,sans-serif;border:1px solid var(--
 .gold{background:var(--gold);color:#1B120D}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;padding:0}.hero>div{padding:56px max(20px,6vw);align-self:center}.hero>img{width:100%;height:min(82vh,760px)}
 .two,.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.two img{width:100%;height:440px}
-.services{columns:3 250px;padding:0;list-style:none}.services li{break-inside:avoid;border-bottom:1px solid var(--line);padding:10px 0}.services li:first-child{font:1.7rem Marcellus,serif;color:#b08327}
+.services{columns:3 250px;padding:0;list-style:none}.services li{break-inside:avoid;border-bottom:1px solid var(--line);padding:10px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.chips [aria-pressed=true]{background:var(--gold);color:#1B120D}
 .item{background:var(--card);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:8px}.item img{margin:-18px -18px 6px;max-width:none;width:calc(100% + 36px);height:300px}.item h3,.item p{margin:0}.item div{display:flex;gap:8px;margin-top:auto}
 .gal{columns:4 220px;gap:12px}.gal button{padding:0;border:0;margin:0 0 12px;width:100%}.gal img{width:100%}
@@ -29,14 +29,27 @@ input,textarea{width:100%;font:inherit;padding:9px;background:var(--bg);color:va
 .row{display:flex;gap:8px;align-items:center;margin:10px 0}.row span{flex:1}.row img{width:48px;height:48px}.row button{padding:4px 11px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero>img{order:-1;height:42vh}.hero>div{padding-block:32px}nav{order:3;width:100%;margin:0;gap:14px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}header>button{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.bar{background:var(--gold);color:#1B120D;text-align:center;padding:8px 16px;font-weight:600;font-size:.92rem}
+.brand{line-height:1.25}.brand strong{display:block;font:1.3rem Marcellus,serif}.brand small{color:#D8B45F}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto}header nav{margin-left:auto}header .acts{margin-left:0}
+.batch{border:1px solid var(--gold);border-radius:4px;padding:4px 10px;font-size:.78rem;line-height:1.35}.batch b{color:#D8B45F}
+.hero h1{font-size:clamp(2.3rem,4.4vw,4rem)}.badge{display:inline-block;border:1px solid var(--gold);color:#E2BC63;background:#C69A3B22;border-radius:30px;padding:5px 14px;font-weight:600;font-size:.8rem;margin:0 0 18px}
+.badge:before{content:"●";margin-right:8px;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.25}}
+.hero .lock{padding:14px 24px;box-shadow:0 8px 24px #C69A3B55}.lock small{display:block;font-weight:400}.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.cta .btn{align-content:center}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:22px 0 0;font-size:.88rem}.ticks li:before{content:"✓ ";color:#E2BC63;font-weight:700}
+footer.wood{color:#E2BC63}#services h2{color:light-dark(#9A7220,#D8B45F)}.price{font:600 1.2rem Figtree,sans-serif;color:light-dark(#8a651a,#E2BC63)}
+@media(max-width:1380px){header nav{order:3;width:100%;margin:0}header .acts{margin-left:auto}}
+@media(max-width:760px){html{scroll-padding-top:190px}header img{width:44px;height:45px}.acts{width:100%}header .acts button{padding:7px 10px;font-size:.85rem}.batch{width:100%}}
+@media(prefers-reduced-motion:reduce){.badge:before{animation:none}}
 </style></head><body>
-<header><img src="img/logo.jpg" alt="Ugo-Eze's Kitchen logo"><strong>Ugo-Eze's Kitchen</strong>
+<div class="bar">📣 ZERO-WASTAGE RELAUNCH: Secure your slot before 10:00 AM cut-off for today’s fresh dispatch!</div>
+<header><img src="img/logo.jpg" alt="Ugo-Eze's Kitchen logo"><div class="brand"><strong>Ugo-Eze’s Kitchen</strong><small>Eat like Royalty</small></div>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#story">Our Story</a><a href="#services">Services</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="/admin"><small>Admin</small></a></nav>
-<button id="cartBtn">Cart (<span id="count" aria-live="polite">0</span>)</button></header>
+<div class="acts"><div class="batch"><b>● Next Batch:</b> Orders Close 10:00 AM<br>Dispatch 1:00 PM</div><button class="gold lock">Lock Your Pre-Order</button><button id="cartBtn">Cart (<span id="count" aria-live="polite">0</span>)</button></div></header>
 <main>
-<section class="hero wood" id="home"><div><h1>Eat like Royalty.</h1><p>Beautifully prepared Nigerian favourites, made for everyday cravings and every special occasion.</p><a class="btn gold" href="#menu">Explore Our Menu</a> <a class="btn wa" target="_blank" rel="noopener">Order on WhatsApp</a></div><img src="img/0130.jpg" alt="A bowl of assorted meats in sauce, garnished with green leaves"></section>
+<section class="hero wood" id="home"><div><p class="badge">FRESH BATCH PRE-ORDERS OPEN • LEKKI, AJAH &amp; AWOYAYA</p><h1>Smoky Jollof, Rich Stew &amp; Prime Proteins—Cooked Fresh to Order.</h1><p>We cook in controlled small batches to guarantee zero wastage and peak freshness. Order by <strong>10:00 AM</strong> for <strong>1:00 PM</strong> lunch dispatch. Secure your slot below.</p><div class="cta"><button class="gold lock">Lock My Pre-Order<small>via WhatsApp</small></button><a class="btn" href="#menu">Explore Our Menu</a> <a class="btn wa" target="_blank" rel="noopener">Order on WhatsApp</a></div><ul class="ticks"><li>Freshly Prepared Today</li><li>Fixed Zone Delivery</li><li>Instant Confirmation</li><li>Pre-Order Only</li></ul></div><img src="img/0130.jpg" alt="A bowl of assorted meats in sauce, garnished with green leaves"></section>
 <section id="story"><div class="two"><div><h2>Our story</h2><p>Ugo-Eze's Kitchen was formerly Fine Julienne Hut. Demand for our local dishes led to the new name, and we officially started in 2021.</p><p>Good Food... Great Service... For Every Occasion!</p></div><img src="img/0070.jpg" alt="Inside the restaurant: tables, red chairs and wood-panelled walls" loading="lazy"></div></section>
-<section id="services" style="background:var(--card)"><h2>Our services</h2><ul class="services" id="svc"></ul></section>
+<section id="services" style="background:var(--card)"><h2>Our Services;</h2><ul class="services" id="svc"></ul></section>
 <section id="menu"><h2>The menu</h2><p>Prices and delivery fees are confirmed by our team.</p><div class="chips" id="chips"></div><div class="grid" id="items"></div></section>
 <section id="gallery" class="wood"><h2>From our kitchen</h2><div class="gal" id="gal"></div></section>
 <section id="contact"><h2>Visit or order</h2><div class="two"><div><h3>Find us</h3><address>1st Floor, Julieben Mall, opposite Mayfair Garden, Awoyaya, Ibeju-Lekki Express Road, Lagos State, Nigeria</address><p>Opening hours: 9:00 AM – 10:00 PM</p><p><a href="tel:+2348103697678">+234 810 369 7678</a><br><a href="tel:+2348182628882">+234 818 262 8882</a><br><a href="tel:+2347057237675">+234 705 723 7675</a><br><a href="mailto:ugoezeskitchen@gmail.com">ugoezeskitchen@gmail.com</a></p><a class="btn gold wa" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
@@ -48,7 +61,7 @@ input,textarea{width:100%;font:inherit;padding:9px;background:var(--bg);color:va
 <script>
 let WA='https://wa.me/message/ZHWI4AO5MYSOO1',P=[],C=[],ready=false,cart={},one=null;const $=id=>document.getElementById(id),wa=()=>document.querySelectorAll('.wa').forEach(a=>a.href=WA);wa();
 function show(cat){$('chips').innerHTML=['All',...C].map(c=>`<button aria-pressed="${c==cat}" data-cat="${c}">${c}</button>`).join('');
-$('items').innerHTML=P.map((p,k)=>({p,k})).filter(o=>cat=='All'||o.p.c==cat).sort((a,b)=>!!b.p.i-!!a.p.i).map(({p,k})=>`<article class="item">${p.i?`<img src="${p.i}" alt="${p.n}" loading="lazy">`:''}<h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}<p><small>Inquire with customer service</small></p>${p.off?'<p><strong>Currently unavailable</strong></p>':`<div><button class="gold" data-order="${k}">Order</button><button data-add="${k}">Add to Cart</button></div>`}</article>`).join('')}
+$('items').innerHTML=P.map((p,k)=>({p,k})).filter(o=>cat=='All'||o.p.c==cat).sort((a,b)=>!!b.p.i-!!a.p.i).map(({p,k})=>`<article class="item">${p.i?`<img src="${p.i}" alt="${p.n}" loading="lazy">`:''}<h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}${p.price>0?`<p class="price">₦${Number(p.price).toLocaleString('en-NG')}</p>`:'<p><small>Inquire with customer service</small></p>'}${p.off?'<p><strong>Currently unavailable</strong></p>':`<div><button class="gold" data-order="${k}">Order</button><button data-add="${k}">Add to Cart</button></div>`}</article>`).join('')}
 const list=()=>one?{[one]:1}:cart;
 function draw(){try{ready&&localStorage.setItem('ugo',JSON.stringify(cart))}catch{}
 $('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
@@ -62,6 +75,7 @@ if(d.add){const n=P[d.add].n;cart[n]=(cart[n]||0)+1;draw();b.textContent='Added 
 if(d.order){one=P[d.order].n;open_()}
 if(d.n){const q=+d.q?cart[d.n]+ +d.q:0;q>0?cart[d.n]=q:delete cart[d.n];draw()}
 if(d.pic){$('big').src=d.pic;$('big').alt=b.getAttribute('aria-label').slice(9);$('box').showModal()}});
+document.querySelectorAll('.lock').forEach(b=>b.onclick=()=>{if(Object.keys(cart).length){one=null;open_()}else $('menu').scrollIntoView()});
 $('cartBtn').onclick=()=>{one=null;open_()};
 $('clear').onclick=()=>{if(one)$('cart').close();else{cart={};draw()}};
 $('nm').oninput=$('area').oninput=draw;

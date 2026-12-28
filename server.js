@@ -12,9 +12,9 @@ const sign=s=>crypto.createHmac('sha256',E.SESSION_SECRET).update(s).digest('bas
 const cookie=(r,v,age)=>r.cookie('s',v,{httpOnly:true,sameSite:'strict',secure:E.NODE_ENV==='production',maxAge:age});
 const issue=(r,u)=>{const b=`${u.id}.${u.session_version}.${Date.now()+288e5}`;cookie(r,`${b}.${sign(b)}`,288e5)};
 app.get('/api/catalogue',h(async(q,r)=>{const all=async(t,cols,flag)=>{let x=db.from(t).select(cols).order('sort_order');if(flag)x=x.eq(flag,true);return must(await x)};
-const c=await all('categories','id,name','is_active'),p=await all('products','name,description,category_id,image_path,is_available'),s=await all('services','name,description','is_active'),g=await all('gallery_images','image_path,alt_text','is_visible');
+const c=await all('categories','id,name','is_active'),p=await all('products','name,description,category_id,image_path,is_available,internal_price'),s=await all('services','name,description','is_active'),g=await all('gallery_images','image_path,alt_text','is_visible');
 r.json({wa:E.WHATSAPP_BUSINESS_URL||'https://wa.me/message/ZHWI4AO5MYSOO1',categories:c.map(x=>x.name),services:s,
-products:p.flatMap(x=>{const k=c.find(y=>y.id===x.category_id);return k?[{c:k.name,n:x.name,d:x.description,i:url(x.image_path),off:!x.is_available}]:[]}),
+products:p.flatMap(x=>{const k=c.find(y=>y.id===x.category_id);return k?[{c:k.name,n:x.name,d:x.description,i:url(x.image_path),off:!x.is_available,price:x.internal_price}]:[]}),
 gallery:g.filter(x=>x.image_path).map(x=>({url:url(x.image_path),alt:x.alt_text}))})}));
 app.use('/api',(q,r,n)=>q.method==='GET'||q.get('x-csrf')==='1'?n():r.sendStatus(403));
 const tries=new Map();
